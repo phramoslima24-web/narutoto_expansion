@@ -113,12 +113,9 @@ public class BijuudamaEntity extends Projectile {
         float radius = Math.min(getRadius(), ExpansionConfig.BOMB_MAX_RADIUS.get().floatValue());
         BeastType type = BeastType.byId(getBeastId());
 
-        ExplosionDamageCalculator calculator = new ExplosionDamageCalculator() {
-            @Override
-            public boolean shouldDamageEntity(Explosion explosion, Entity target) {
-                return target != owner;
-            }
-        };
+        // Forge 1.20.1 does not expose an entity-filter method on
+        // ExplosionDamageCalculator. The owner is excluded by ExplosionEvents.
+        ExplosionDamageCalculator calculator = new ExplosionDamageCalculator();
         Level.ExplosionInteraction interaction = ExpansionConfig.BOMB_TERRAIN_DAMAGE.get()
                 ? Level.ExplosionInteraction.MOB : Level.ExplosionInteraction.NONE;
         boolean fire = type != null && type.fireImmune && interaction != Level.ExplosionInteraction.NONE;
