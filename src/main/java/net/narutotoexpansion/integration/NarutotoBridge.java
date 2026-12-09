@@ -10,7 +10,7 @@ import java.util.Optional;
 
 /**
  * The ONLY class of this add-on that touches Narutoto classes.
- * Used from Narutoto 0.4.2 (public API of the original JAR; nothing is modified):
+ * Used from Narutoto 0.4.1 (public API of the original JAR; nothing is modified):
  *  - NarutotoModVariables.PLAYER_VARIABLES_CAPABILITY: read/write of chakra, chakra_maximum, ninja; read of
  *    jinchuriki (Narutoto stores 9.0 for the Kurama host).
  *  - PlayerVariables#syncPlayerVariables(Entity): Narutoto's own sync, called after every write.

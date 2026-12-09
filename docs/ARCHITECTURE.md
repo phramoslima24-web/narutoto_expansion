@@ -1,6 +1,6 @@
 # Arquitetura e arquivos (Etapas 1 a 4)
 
-## Decisões de integração (verificadas no código do Narutoto 0.4.2)
+## Decisões de integração (verificadas no código do Narutoto 0.4.1)
 - O Narutoto guarda chakra, nível e `ninja` na capability `NarutotoModVariables.PLAYER_VARIABLES_CAPABILITY`.
   O add-on **lê e escreve** `chakra` (sempre seguido de `syncPlayerVariables`) e **lê** `chakra_maximum`, `ninja` e `jinchuriki`.
 - O campo `jinchuriki` do Narutoto só significa "hospedeiro da Kurama" (`== 9.0`). O add-on **nunca grava 1 a 8 nele**:
@@ -15,7 +15,7 @@
 | Arquivo | Função |
 |---|---|
 | `build.gradle`, `settings.gradle`, `gradle.properties` | Projeto ForgeGradle 6 / MC 1.20.1 / Forge 47.3.0 / Java 17; Narutoto via `libs/` |
-| `META-INF/mods.toml`, `pack.mcmeta` | Metadados; dependência obrigatória de `narutoto` `[0.4.2,0.5)` |
+| `META-INF/mods.toml`, `pack.mcmeta` | Metadados; dependência obrigatória de `narutoto` `[0.4.1,0.4.2)` |
 | `NarutotoExpansion.java` | Entrada do mod, registros, config, canal de rede |
 | `config/ExpansionConfig.java` | Toda a configuração (ver `config/narutoto_expansion-common.toml`) |
 | `data/BeastType.java` | As 9 Bijū (dados: cor, poder, dificuldade, tamanho) |

@@ -1,6 +1,6 @@
 # Como testar (no jogo, após compilar)
 
-Use um mundo de criativo com cheats. Instale Narutoto 0.4.2 + dependências + este add-on.
+Use um mundo de criativo com cheats. Instale Narutoto 0.4.1 + dependências + este add-on.
 Para pular a escolha de ninja do Narutoto, defina `requireNinja = false` em `config/narutoto_expansion-common.toml`
 (ou escolha o caminho ninja no Narutoto e verifique que há chakra).
 

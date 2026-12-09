@@ -23,18 +23,12 @@ jobs:
         with:
           gradle-version: '8.1.1'
 
-      # Narutoto is a required local dependency and is not included in this repository.
-      # Add the original narutoto-0.4.2.jar as the NARUTOTO_JAR_BASE64 repository secret.
-      - name: Restore Narutoto dependency
-        env:
-          NARUTOTO_JAR_BASE64: ${{ secrets.NARUTOTO_JAR_BASE64 }}
+      - name: Verify Narutoto 0.4.1 dependency
         run: |
-          if [ -z "$NARUTOTO_JAR_BASE64" ]; then
-            echo "Missing NARUTOTO_JAR_BASE64 secret. Add the base64-encoded Narutoto 0.4.2 JAR in repository Settings > Secrets and variables > Actions."
+          test -s libs/narutoto-0.4.1.jar || {
+            echo "Missing libs/narutoto-0.4.1.jar. Keep the supplied Narutoto 0.4.1 JAR in the repository."
             exit 1
-          fi
-          mkdir -p libs
-          printf '%s' "$NARUTOTO_JAR_BASE64" | base64 --decode > libs/narutoto-0.4.2.jar
+          }
 
       - name: Build with Gradle
         run: gradle build --no-daemon

@@ -1,2 +1,2 @@
-Coloque aqui o JAR original do Narutoto como: narutoto-0.4.2.jar
-(NÃO é redistribuído com este projeto.)
+Dependência incluída: narutoto-0.4.1.jar (Narutoto 0.4.1 para Forge 1.20.1).
+Mantenha este JAR nesta pasta para compilar o add-on localmente e no GitHub Actions.
